@@ -1,3 +1,3 @@
-# subtrack-app
+# Zubtrah
 
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-7q11kytx)
+A premium subscription tracking app for managing your recurring subscriptions.

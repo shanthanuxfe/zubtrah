@@ -24,8 +24,8 @@ export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const { showSidebar } = useResponsiveLayout();
-  // Reserve bottom space on mobile web for the hosting badge ("Made in Bolt"
-  // etc.) so it can't overlap the tab icons. On native we just use the
+  // Reserve bottom space on mobile web for the hosting badge
+  // so it can't overlap the tab icons. On native we just use the
   // safe-area inset; on iOS that's already correct, on Android it's usually 0.
   const isMobileWeb = Platform.OS === 'web' && typeof window !== 'undefined' &&
     window.matchMedia?.('(pointer: coarse) and (max-width: 820px)').matches;
