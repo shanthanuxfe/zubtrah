@@ -9,33 +9,20 @@ export const BREAKPOINTS = {
 
 const SIDEBAR_WIDTH = 240;
 
-/** True on native iOS/Android and on narrow/coarse-pointer mobile web. */
+/** Detect mobile layout based on viewport width (SSR-safe via useEffect). */
+// MVP: Always return true to force mobile layout on all platforms
 function useIsMobileLayout() {
-  const [isMobileWeb, setIsMobileWeb] = useState(() => {
-    if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
-    return window.matchMedia('(pointer: coarse) and (max-width: 820px)').matches;
-  });
-
-  useEffect(() => {
-    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
-    const mq = window.matchMedia('(pointer: coarse) and (max-width: 820px)');
-    const update = () => setIsMobileWeb(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  return Platform.OS !== 'web' || isMobileWeb;
+  return true;
 }
 
 export function useResponsiveLayout() {
   const { width } = useWindowDimensions();
   const isMobile = useIsMobileLayout();
-  const isDesktopWeb = Platform.OS === 'web' && !isMobile;
-  const isTablet = width >= BREAKPOINTS.tablet;
-  const isLaptop = width >= BREAKPOINTS.laptop;
-  const isDesktop = width >= BREAKPOINTS.desktop;
-  const showSidebar = isDesktopWeb && isLaptop;
+  const isDesktopWeb = false; // Always false for MVP - force mobile layout on all platforms
+  const isTablet = false; // Always false for MVP - force mobile layout on all platforms
+  const isLaptop = false; // Always false for MVP - force mobile layout on all platforms
+  const isDesktop = false; // Always false for MVP - force mobile layout on all platforms
+  const showSidebar = false; // Always false for MVP - force mobile layout on all platforms
 
   const contentMaxWidth = isDesktop ? 1200 : isLaptop ? 960 : isTablet ? 720 : undefined;
   const horizontalPadding = isDesktop ? 40 : isLaptop ? 32 : isTablet ? 28 : undefined;

@@ -275,14 +275,14 @@ export default function SettingsScreen() {
                     text: 'Cancel',
                     style: 'cancel',
                   },
-                  {
-                    text: 'Sign Out',
-                    style: 'destructive',
-                    onPress: async () => {
-                      await logout();
-                      router.replace('/landing');
-                    },
-                  },
+                                   {
+                                     text: 'Sign Out',
+                                     style: 'destructive',
+                                     onPress: async () => {
+                                       await logout();
+                                       router.replace('/login');
+                                     },
+                                   },
                 ]
               );
             }}>

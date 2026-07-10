@@ -263,6 +263,34 @@ export default function ProfileScreen() {
       alignSelf: 'center',
       width: '100%',
     },
+    photoWrap: {
+      position: 'relative',
+      marginBottom: 4,
+    },
+    editBadge: {
+      position: 'absolute',
+      bottom: 0,
+      right: 0,
+      width: 30,
+      height: 30,
+      borderRadius: 10,
+      backgroundColor: '#4FC3F7',
+      alignItems: 'center',
+      justifyContent: 'center',
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.15,
+      shadowRadius: 4,
+      elevation: 3,
+    },
+    editNameBtn: {
+      width: 26,
+      height: 26,
+      borderRadius: 8,
+      backgroundColor: '#E8F8FF',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
   });
 
   // Add responsive layout hook
@@ -280,14 +308,14 @@ export default function ProfileScreen() {
 
         <View style={[s.profileSection, isDesktopWeb && s.desktopContent]}>
           <View style={s.profileCard}>
-            <View style={styles.photoWrap}>
+            <View style={s.photoWrap}>
               <ProfileAvatar
                 photoUri={settings.userPhoto}
                 name={settings.userName}
                 size={90}
               />
               <Pressable 
-                style={({ pressed }) => [styles.editBadge, pressed && { opacity: 0.8 }]} 
+                style={({ pressed }) => [s.editBadge, pressed && { opacity: 0.8 }]} 
                 onPress={handlePhotoOptions}>
                 <Pencil size={13} color="#FFFFFF" strokeWidth={2.5} />
               </Pressable>
@@ -297,7 +325,7 @@ export default function ProfileScreen() {
               <Text style={s.name}>{settings.userName}</Text>
               <Pressable 
                 onPress={openEdit} 
-                style={({ pressed }) => [styles.editNameBtn, pressed && { opacity: 0.8 }]}>
+                style={({ pressed }) => [s.editNameBtn, pressed && { opacity: 0.8 }]}>
                 <Pencil size={14} color="#4FC3F7" strokeWidth={2} />
               </Pressable>
             </View>
@@ -400,34 +428,3 @@ export default function ProfileScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  photoWrap: {
-    position: 'relative',
-    marginBottom: 4,
-  },
-  editBadge: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 30,
-    height: 30,
-    borderRadius: 10,
-    backgroundColor: '#4FC3F7',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  editNameBtn: {
-    width: 26,
-    height: 26,
-    borderRadius: 8,
-    backgroundColor: '#E8F8FF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -2,10 +2,13 @@ import { Tabs, useRouter } from 'expo-router';
 import { Home, Bell, Settings, User } from 'lucide-react-native';
 import { Platform, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DesktopSidebar } from '@/components/DesktopSidebar';
+// DesktopSidebar import disabled for MVP - mobile-only layout
+// import { DesktopSidebar } from '@/components/DesktopSidebar';
 import { useThemeColors } from '@/hooks/useSettings';
-import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
-import { radius } from '@/lib/theme';
+// useResponsiveLayout import disabled for MVP - mobile-only layout
+// import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
+// radius import disabled for MVP - mobile-only layout
+// import { radius } from '@/lib/theme';
 
 function FabButton() {
   const router = useRouter();
@@ -23,98 +26,86 @@ function FabButton() {
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
-  const { showSidebar } = useResponsiveLayout();
+  // showSidebar always false for MVP - mobile-only layout
+  // const { showSidebar, isDesktopWeb } = useResponsiveLayout();
+  
   // Reserve bottom space on mobile web for the hosting badge
   // so it can't overlap the tab icons. On native we just use the
   // safe-area inset; on iOS that's already correct, on Android it's usually 0.
-  const isMobileWeb = Platform.OS === 'web' && typeof window !== 'undefined' &&
-    window.matchMedia?.('(pointer: coarse) and (max-width: 820px)').matches;
+  const isMobileWeb = Platform.OS === 'web';
   const hostingBadgeGap = isMobileWeb ? 36 : 0;
   const bottomInset = Math.max(insets.bottom, hostingBadgeGap);
   const tabBarHeight = 56 + bottomInset;
 
   return (
-    <View style={styles.shell}>
-      <DesktopSidebar />
-      <View style={styles.main}>
-        <Tabs
-          screenOptions={{
-            headerShown: false,
-            tabBarShowLabel: false,
-            tabBarActiveTintColor: colors.tealDark,
-            tabBarInactiveTintColor: colors.tabIcon,
-            tabBarStyle: showSidebar
-              ? { display: 'none' }
-              : [
-                  styles.tabBar,
-                  {
-                    height: tabBarHeight,
-                    paddingBottom: bottomInset,
-                    backgroundColor: colors.tabBar,
-                    borderTopColor: colors.tabBorder,
-                  },
-                ],
-            tabBarItemStyle: styles.tabItem,
-          }}>
-          <Tabs.Screen
-            name="index"
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <Home size={size} color={color} strokeWidth={2} />
-              ),
-            }}
-          />
-          <Tabs.Screen
-            name="renewals"
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <Bell size={size} color={color} strokeWidth={2} />
-              ),
-            }}
-          />
-          <Tabs.Screen
-            name="__fab"
-            options={{
-              tabBarIcon: () => null,
-              tabBarButton: () => (
-                <View style={styles.fabWrap}>
-                  <FabButton />
-                </View>
-              ),
-            }}
-            listeners={{ tabPress: (e) => e.preventDefault() }}
-          />
-          <Tabs.Screen
-            name="settings"
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <Settings size={size} color={color} strokeWidth={2} />
-              ),
-            }}
-          />
-          <Tabs.Screen
-            name="profile"
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <User size={size} color={color} strokeWidth={2} />
-              ),
-            }}
-          />
-        </Tabs>
-      </View>
-    </View>
+    // DesktopSidebar disabled for MVP - mobile-only layout
+    // Original structure had shell/main wrapper for sidebar support
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarActiveTintColor: colors.tealDark,
+        tabBarInactiveTintColor: colors.tabIcon,
+        tabBarStyle: [
+          styles.tabBar,
+          {
+            height: tabBarHeight,
+            paddingBottom: bottomInset,
+            backgroundColor: colors.tabBar,
+            borderTopColor: colors.tabBorder,
+          },
+        ],
+        tabBarItemStyle: styles.tabItem,
+      }}>
+      <Tabs.Screen
+        name="index"
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Home size={size} color={color} strokeWidth={2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="renewals"
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Bell size={size} color={color} strokeWidth={2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="__fab"
+        options={{
+          tabBarIcon: () => null,
+          tabBarButton: () => (
+            <View style={styles.fabWrap}>
+              <FabButton />
+            </View>
+          ),
+        }}
+        listeners={{ tabPress: (e) => e.preventDefault() }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Settings size={size} color={color} strokeWidth={2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <User size={size} color={color} strokeWidth={2} />
+          ),
+        }}
+      />
+    </Tabs>
   );
 }
 
 const styles = StyleSheet.create({
-  shell: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  main: {
-    flex: 1,
-    minWidth: 0,
-  },
   tabBar: {
     borderTopWidth: 1,
     elevation: 0,
