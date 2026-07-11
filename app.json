@@ -18,7 +18,11 @@
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/images/favicon.png",
-      "shortName": "Zubtrah"
+      "shortName": "Zubtrah",
+      "description": "Subscription tracking app - manage recurring payments and get renewal reminders",
+      "lang": "en",
+      "themeColor": "#1A6B5A",
+      "preferRelatedApplications": false
     },
     "plugins": [
       "expo-router",

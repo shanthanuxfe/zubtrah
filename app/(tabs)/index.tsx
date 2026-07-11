@@ -32,7 +32,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { settings, subscriptions, setSubscriptions } = useSettings();
   const colors = useThemeColors();
-  const { isMobile, isDesktopWeb, isLaptop, showSidebar } = useResponsiveLayout();
+  const { isMobile, showSidebar, isLaptopLayout } = useResponsiveLayout();
   const pageContentStyle = usePageContentStyle({
     paddingHorizontal: spacing.xl,
     paddingBottom: showSidebar ? 48 : 100,
@@ -357,7 +357,7 @@ export default function HomeScreen() {
         key={item.id}
         style={({ pressed }) => [
           styles.subCard,
-          isDesktopWeb && isLaptop && styles.subCardGrid,
+          isLaptopLayout && styles.subCardGrid,
           pressed && { opacity: 0.85 },
         ]}
         onPress={() => router.push(`/add-subscription?id=${item.id}` as any)}>
@@ -399,7 +399,7 @@ export default function HomeScreen() {
           </View>
         )}
         
-        <View style={[styles.searchContainer, isDesktopWeb && isLaptop && styles.desktopSearchWrapper]}>
+        <View style={[styles.searchContainer, isLaptopLayout && styles.desktopSearchWrapper]}>
           <View style={styles.searchInputWrapper}>
             <Search size={18} color={colors.tealDark} strokeWidth={2} />
             <TextInput
@@ -412,7 +412,7 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {isDesktopWeb && isLaptop ? (
+        {isLaptopLayout ? (
           <View style={styles.desktopSummaryRow}>
             <View style={[styles.summaryCard, styles.desktopSummaryCard]}>
               <Text style={styles.summaryLabel}>Monthly Spend</Text>
@@ -464,7 +464,7 @@ export default function HomeScreen() {
             </Text>
           </View>
         ) : (
-          isDesktopWeb && isLaptop ? (
+          isLaptopLayout ? (
             <View style={styles.desktopCardsGrid}>
               {filtered.map((item) => renderSubCard(item))}
             </View>
@@ -481,7 +481,7 @@ export default function HomeScreen() {
           )
         )}
 
-        {!(isDesktopWeb && isLaptop) && (
+        {!isLaptopLayout && (
           <Pressable
             style={({ pressed }) => [styles.renewalsCard, pressed && { opacity: 0.9 }]}
             onPress={() => router.push('/(tabs)/renewals')}>

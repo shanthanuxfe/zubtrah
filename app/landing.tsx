@@ -5,6 +5,7 @@ import { Check } from 'lucide-react-native';
 import { ServiceLogo } from '@/components/ServiceLogo';
 import { useThemeColors, useScreenBackground } from '@/hooks/useSettings';
 import { usePageContentStyle, useResponsiveLayout } from '@/hooks/useResponsiveLayout';
+import { PWAInstallBanner } from '@/components/PWAInstallBanner';
 import { spacing, radius, typography } from '@/lib/theme';
 
 const FEATURES = [
@@ -29,12 +30,11 @@ function NavButton({
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed, hovered }) => [
+      style={({ pressed }) => [
         navButtonStyles.button,
         isPrimary
           ? { 
               backgroundColor: colors.tealDark,
-              ...(hovered && { backgroundColor: colors.tealMid }),
             }
           : {
               backgroundColor: colors.card,
@@ -207,6 +207,7 @@ export default function LandingScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
+      <PWAInstallBanner />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
         <View style={styles.nav}>
           <View style={styles.brandBlock}>

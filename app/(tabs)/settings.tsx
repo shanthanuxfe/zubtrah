@@ -63,10 +63,10 @@ function PickerTrigger({
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed, hovered }) => [
+      style={({ pressed }) => [
         styles.trigger,
         { backgroundColor: colors.dropdownBg, borderColor: colors.border },
-        (pressed || hovered) && { opacity: 0.8 },
+        pressed && { opacity: 0.8 },
       ]}>
       <Text style={[styles.triggerText, { color: colors.textDark }]} numberOfLines={1}>
         {label}
@@ -185,6 +185,12 @@ export default function SettingsScreen() {
       alignItems: 'center',
       gap: 8,
     },
+    sunEmoji: {
+      fontSize: 18,
+    },
+    moonEmoji: {
+      fontSize: 16,
+    },
     linkRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -233,9 +239,9 @@ export default function SettingsScreen() {
           <View style={s.row}>
             <Text style={s.rowLabel}>Theme</Text>
             <View style={s.themeRow}>
-              <Text style={styles.sunEmoji}>&#9728;&#65039;</Text>
+              <Text style={s.sunEmoji}>&#9728;&#65039;</Text>
               <Toggle value={settings.darkMode} onChange={(v) => update({ darkMode: v })} colors={colors} />
-              <Text style={styles.moonEmoji}>&#127769;</Text>
+              <Text style={s.moonEmoji}>&#127769;</Text>
             </View>
           </View>
         </View>
@@ -279,9 +285,9 @@ export default function SettingsScreen() {
                                      text: 'Sign Out',
                                      style: 'destructive',
                                      onPress: async () => {
-                                       await logout();
-                                       router.replace('/login');
-                                     },
+                                        await logout();
+                                        router.replace('/login');
+                                      },
                                    },
                 ]
               );
@@ -389,11 +395,5 @@ const styles = StyleSheet.create({
   },
   toggleThumbOff: {
     marginLeft: 0,
-  },
-  sunEmoji: {
-    fontSize: 18,
-  },
-  moonEmoji: {
-    fontSize: 16,
   },
 });

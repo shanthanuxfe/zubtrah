@@ -13,6 +13,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useFrameworkReady } from '@/hooks/useFrameworkReady';
 import { SettingsProvider, useSettings } from '@/hooks/useSettings';
 import { View, ActivityIndicator } from 'react-native';
+import { injectWebMobileCSS } from '@/lib/webMobileStyles';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -67,6 +68,8 @@ export default function RootLayout() {
     if (fontsLoaded || fontError) {
       SplashScreen.hideAsync();
     }
+    // Inject mobile web CSS optimizations on web platform
+    injectWebMobileCSS();
   }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) {
