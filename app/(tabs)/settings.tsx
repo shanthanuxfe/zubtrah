@@ -249,7 +249,7 @@ export default function SettingsScreen() {
         <View style={[s.card, { marginTop: spacing.xl }]}>
           <Pressable
             style={({ pressed }) => [s.linkRow, s.webPressable, pressed && { opacity: 0.6 }]}
-            onPress={() => Alert.alert('About App', 'Subscription Reminder v1.0')}>
+            onPress={() => router.push('/about')}>
             <Text style={s.linkLabel}>About App</Text>
             <ChevronRight size={18} color={colors.textMuted} />
           </Pressable>
@@ -281,14 +281,14 @@ export default function SettingsScreen() {
                     text: 'Cancel',
                     style: 'cancel',
                   },
-                                   {
-                                     text: 'Sign Out',
-                                     style: 'destructive',
-                                     onPress: async () => {
-                                        await logout();
-                                        router.replace('/login');
-                                      },
-                                   },
+                  {
+                    text: 'Sign Out',
+                    style: 'destructive',
+                    onPress: async () => {
+                      await logout();
+                      router.replace('/landing');
+                    },
+                  },
                 ]
               );
             }}>
